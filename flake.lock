@@ -29,11 +29,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796384155,
-        "narHash": "sha256-PmRRpNBsIFRiUXqmeFKo+FrgFXBINJIz8DDR9jnJxog=",
+        "lastModified": 1796476792,
+        "narHash": "sha256-uBfKX7X3WCJsywNvo2F16CpTS3iOCmIyBHMCmZss+uk=",
         "owner": "patrickjaja",
         "repo": "claude-desktop-extra",
-        "rev": "8056e5a48b655c482f5d1968250e45111ae3eebf",
+        "rev": "fc1fc197bf43f8215800a4d990ca81e4f9b8b156",
         "type": "github"
       },
       "original": {
@@ -121,11 +121,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796401240,
-        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
+        "lastModified": 1796442876,
+        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
+        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
         "type": "github"
       },
       "original": {
@@ -171,11 +171,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796352728,
-        "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
+        "lastModified": 1796523853,
+        "narHash": "sha256-us7bWsz1Qd5gEaOZJKHCq27pdTbzyeg4hspXWum5Jhs=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
+        "rev": "63721512e2c96f940a270931d83ed79cc5e57497",
         "type": "github"
       },
       "original": {
