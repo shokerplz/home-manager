@@ -46,6 +46,7 @@ in {
     claude-code
     claude-desktop
     camoufox-mcp
+    opencode-desktop
   ];
 
   xdg.desktopEntries.orca-slicer = {
