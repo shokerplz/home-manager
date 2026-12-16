@@ -30,6 +30,13 @@
             notification.monitors = ["DP-2"];
             brightness.enable_ddcutil = true;
           };
+
+          # An out-of-memory kill of one child process must not stop the whole app
+          # (systemd's default for scopes is OOMPolicy=stop).
+          xdg.configFile."systemd/user/app-com.anthropic.Claude-.scope.d/oom.conf".text = ''
+            [Scope]
+            OOMPolicy=continue
+          '';
         }
       ];
     });
