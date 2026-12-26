@@ -35,8 +35,9 @@
                   *) continue ;;
                 esac
 
-                ${lib.getExe' pkgs.hyprland "hyprctl"} --batch \
-                  "keyword monitor eDP-1,1600x2560@144,auto,1.6,transform,$transform ; keyword input:touchdevice:transform $transform ; keyword input:tablet:transform $transform"
+                ${lib.getExe' pkgs.hyprland "hyprctl"} eval \
+                  "hl.monitor({ output = 'eDP-1', mode = '1600x2560@144', position = 'auto', scale = 1.6, transform = $transform })
+                   hl.config({ input = { touchdevice = { transform = $transform }, tablet = { transform = $transform } } })"
               done
           '';
         in {
@@ -48,16 +49,27 @@
 
           wayland.windowManager.hyprland.settings = {
             monitor = lib.mkBefore [
-              "eDP-1,1600x2560@144,auto,1.6,transform,3"
+              {
+                output = "eDP-1";
+                mode = "1600x2560@144";
+                position = "auto";
+                scale = 1.6;
+                transform = 3;
+              }
             ];
 
-            input = {
+            config.input = {
               touchdevice.transform = 3;
               tablet.transform = 3;
             };
 
-            exec-once = lib.mkAfter [
-              "${screenRotation}"
+            on = lib.mkAfter [
+              {
+                _args = [
+                  "hyprland.start"
+                  (lib.generators.mkLuaInline "function() hl.exec_cmd('${screenRotation}') end")
+                ];
+              }
             ];
           };
         })

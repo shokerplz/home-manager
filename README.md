@@ -142,6 +142,6 @@ noctalia-shell ipc call state all
 Host configs set `dotfiles.noctalia.settingsFile` when they need machine-local
 Noctalia settings.
 
-The Hyprland module creates placeholder files for `~/.config/hypr/monitors.conf`
-and `~/.config/hypr/gaming.conf` so host-local generated or manual overrides can
-be sourced without breaking startup.
+The Hyprland module creates placeholder files for `monitors.lua`,
+`workspaces.lua` and `gaming.lua` in `~/.config/hypr` so host-local generated or
+manual overrides can be loaded without breaking startup.
