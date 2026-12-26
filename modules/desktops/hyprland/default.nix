@@ -94,7 +94,9 @@
     wayland.windowManager.hyprland = {
       enable = true;
       xwayland.enable = true;
-      systemd.enable = false;
+      # Starts graphical-session.target; xdg-desktop-portal refuses to run without it,
+      # and links and files then do not open.
+      systemd.enable = true;
       configType = "lua";
 
       # Loaded before the settings below, so those win over the per-machine files.
