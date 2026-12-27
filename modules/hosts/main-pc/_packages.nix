@@ -6,10 +6,10 @@
 }: let
   orca-slicer-appimage = pkgs.appimageTools.wrapType2 {
     pname = "orca-slicer";
-    version = "2.5.0-alpha";
+    version = "2.5.5";
     src = pkgs.fetchurl {
-      url = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.0-alpha/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.0-alpha.AppImage";
-      hash = "sha256-OGpe84mRpPwyri417kJhvqQ9mDaDrGdaLC4jlasrx7s=";
+      url = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.5/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.5.AppImage";
+      hash = "sha256-m1QjPS2b6n9nClqA20tMJ8g2jp8HlQgyyvR26oEVhtY=";
     };
     extraPkgs = pkgs:
       with pkgs; [
