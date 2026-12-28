@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   vim = {
     theme = {
       enable = true;
@@ -38,9 +42,28 @@
       virtual_lines = true;
     };
 
+    # A number typed before i/a/o makes vim repeat the inserted text that many
+    # times on Escape. Stray digits triggered it by accident, so drop the count.
+    luaConfigRC.insert-without-count = ''
+      for _, key in ipairs({ "i", "a", "I", "A", "o", "O" }) do
+        vim.keymap.set("n", key, function()
+          if vim.v.count > 0 then
+            return "<Esc>" .. key
+          end
+          return key
+        end, { expr = true, desc = "Insert, ignoring the count" })
+      end
+    '';
+
     autocomplete.nvim-cmp = {
       enable = true;
-      setupOpts.completion.completeopt = "menu,menuone,noselect";
+      setupOpts = {
+        completion.completeopt = "menu,menuone,noselect";
+        # Enter accepts a suggestion only after picking it with Tab, otherwise it
+        # is a newline. Some LSP servers preselect an item, which would count as picked.
+        preselect = "none";
+        mapping."<CR>" = lib.mkForce (lib.generators.mkLuaInline "cmp.mapping.confirm({ select = false })");
+      };
       sources = {
         buffer = "[Buffer]";
         path = "[Path]";
